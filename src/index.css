@@ -1,1 +1,127 @@
 @import 'tailwindcss';
+
+/* CUSTOM FONTS */
+@font-face {
+   font-family: 'Argrandir';
+   src: url('../public/assets/fonts/PPAgrandir-Regular.woff2') format('woff2');
+   font-weight: 400;
+   font-display: swap;
+}
+
+@font-face {
+   font-family: 'GTAmerica';
+   src: url('../public/assets/fonts/GT-America-Standard-Regular.woff2') format('woff2');
+   font-weight: 400;
+   font-display: swap;
+}
+
+@font-face {
+   font-family: 'GTAmerica';
+   src: url('../public/assets/fonts/GT-America-Standard-Medium.woff2') format('woff2');
+   font-weight: 500;
+   font-display: swap;
+}
+
+/* DESIGN TOKENS */
+@theme {
+   /* Background Colors */
+
+   --color-bg-primary: #f7f7f2;
+   --color-bg-secondary: #ffffff;
+   --color-bg-dark: #0a1828;
+
+   /* Brand Colors */
+
+   --color-brand-primary: #0d3b66;
+   --color-brand-secondary: #1b5e8c;
+   --color-brand-accent: #2e8bc0;
+
+   /* Accent Colors */
+   /* 
+   --color-accent-teal: #178f92;
+   --color-accent-coral: #f46036;
+   --color-accent-amber: #faa916;
+    */
+
+   /* Text Colors */
+
+   --color-text-primary: #0a1828;
+   --color-text-secondary: #4a5568;
+   --color-text-tertiary: #718096;
+   --color-text-inverse: #f7f7f2;
+
+   /* Typography */
+   --font-heading: 'Argrandir', ui-sans-serif, system-ui, sans-serif;
+   --font-body: 'GTAmerica', ui-sans-serif, system-ui, sans-serif;
+}
+
+/* BASE STYLES */
+* {
+   margin: 0;
+   padding: 0;
+   box-sizing: border-box;
+}
+
+html {
+   scroll-behavior: smooth;
+}
+
+body {
+   font-family: var(--font-body);
+   background-color: var(--color-bg-primary);
+   color: var(--color-text-primary);
+   line-height: 1.6;
+   overflow-x: hidden;
+   -webkit-font-smoothing: antialiased;
+   -moz-osx-font-smoothing: grayscale;
+}
+
+h1,
+h2,
+h3,
+h4,
+h5,
+h6 {
+   font-family: var(--font-heading);
+   font-weight: 700;
+   line-height: 1.1;
+}
+
+/* GRADIENT UTILITIES */
+.gradient-brand {
+   background: linear-gradient(135deg, var(--color-brand-primary), var(--color-brand-secondary));
+}
+
+.gradient-accent {
+   background: linear-gradient(135deg, var(--color-brand-accent), var(--color-brand-secondary));
+}
+
+.gradient-warm {
+   background: linear-gradient(135deg, var(--color-brand-accent), var(--color-brand-secondary));
+}
+
+/* SHOULD BE (FROM DEMO)
+.gradient-accent {
+    background: linear-gradient(135deg, var(--color-accent-teal), var(--color-brand-accent));
+}
+
+.gradient-warm {
+    background: linear-gradient(135deg, var(--color-accent-coral), var(--color-accent-amber));
+} */
+
+/* TEXT GRADIENT */
+.text-gradient-brand {
+   background: linear-gradient(135deg, var(--color-brand-primary), var(--color-brand-accent));
+   -webkit-background-clip: text;
+   -webkit-text-fill-color: transparent;
+   background-clip: text;
+}
+
+@keyframes spin {
+   from {
+      transform: rotate(0deg);
+   }
+   to {
+      transform: rotate(360deg);
+   }
+}
